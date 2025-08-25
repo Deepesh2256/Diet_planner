@@ -1,0 +1,272 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personalized Diet & Nutrition Planner</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>Personalized Diet & Nutrition Planner</h1>
+            <p>Get your customized diet plan based on your health profile and medical conditions</p>
+        </header>
+
+        <main>
+            <!-- Input Form Section -->
+            <section class="form-section">
+                <div class="card">
+                    <div class="card__header">
+                        <h2>Your Health Profile</h2>
+                        <p>Please fill in your details to generate a personalized diet plan</p>
+                    </div>
+                    <div class="card__body">
+                        <form id="dietForm" novalidate>
+                            <!-- Personal Information -->
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label for="age" class="form-label">Age *</label>
+                                    <input type="number" id="age" name="age" class="form-control" min="1" max="120" placeholder="Enter your age">
+                                    <span class="error-message" id="ageError"></span>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="gender" class="form-label">Gender *</label>
+                                    <select id="gender" name="gender" class="form-control">
+                                        <option value="">Select Gender</option>
+                                        <option value="male">Male</option>
+                                        <option value="female">Female</option>
+                                        <option value="other">Other</option>
+                                    </select>
+                                    <span class="error-message" id="genderError"></span>
+                                </div>
+                            </div>
+
+                            <!-- Height Input -->
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label for="height" class="form-label">Height *</label>
+                                    <div class="input-group">
+                                        <input type="number" id="height" name="height" class="form-control" step="0.1" placeholder="Enter height">
+                                        <select id="heightUnit" name="heightUnit" class="form-control unit-select">
+                                            <option value="cm">cm</option>
+                                            <option value="ft">ft</option>
+                                        </select>
+                                    </div>
+                                    <div id="heightInches" class="input-group hidden" style="margin-top: 8px;">
+                                        <input type="number" id="inches" name="inches" class="form-control" min="0" max="11" placeholder="Inches" value="0">
+                                    </div>
+                                    <span class="error-message" id="heightError"></span>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="weight" class="form-label">Weight *</label>
+                                    <div class="input-group">
+                                        <input type="number" id="weight" name="weight" class="form-control" step="0.1" placeholder="Enter weight">
+                                        <select id="weightUnit" name="weightUnit" class="form-control unit-select">
+                                            <option value="kg">kg</option>
+                                            <option value="lbs">lbs</option>
+                                        </select>
+                                    </div>
+                                    <span class="error-message" id="weightError"></span>
+                                </div>
+                            </div>
+
+                            <!-- Activity Level -->
+                            <div class="form-group">
+                                <label for="activityLevel" class="form-label">Activity Level *</label>
+                                <select id="activityLevel" name="activityLevel" class="form-control">
+                                    <option value="">Select Activity Level</option>
+                                    <option value="sedentary">Sedentary (little or no exercise)</option>
+                                    <option value="lightly_active">Lightly Active (light exercise 1-3 days/week)</option>
+                                    <option value="moderately_active">Moderately Active (moderate exercise 3-5 days/week)</option>
+                                    <option value="very_active">Very Active (hard exercise 6-7 days/week)</option>
+                                    <option value="extremely_active">Extremely Active (very hard exercise, physical job)</option>
+                                </select>
+                                <span class="error-message" id="activityError"></span>
+                            </div>
+
+                            <!-- Health Conditions -->
+                            <div class="form-group">
+                                <label class="form-label">Health Conditions (Select all that apply)</label>
+                                <div class="checkbox-grid">
+                                    <div class="checkbox-item">
+                                        <input type="checkbox" id="diabetes" name="conditions" value="diabetes">
+                                        <label for="diabetes">Diabetes (Type 1 & 2)</label>
+                                    </div>
+                                    <div class="checkbox-item">
+                                        <input type="checkbox" id="hypertension" name="conditions" value="hypertension">
+                                        <label for="hypertension">Hypertension (High Blood Pressure)</label>
+                                    </div>
+                                    <div class="checkbox-item">
+                                        <input type="checkbox" id="heart_disease" name="conditions" value="heart_disease">
+                                        <label for="heart_disease">Heart Disease</label>
+                                    </div>
+                                    <div class="checkbox-item">
+                                        <input type="checkbox" id="kidney_disease" name="conditions" value="kidney_disease">
+                                        <label for="kidney_disease">Kidney Disease</label>
+                                    </div>
+                                    <div class="checkbox-item">
+                                        <input type="checkbox" id="obesity" name="conditions" value="obesity">
+                                        <label for="obesity">Obesity</label>
+                                    </div>
+                                    <div class="checkbox-item">
+                                        <input type="checkbox" id="cancer" name="conditions" value="cancer">
+                                        <label for="cancer">Cancer</label>
+                                    </div>
+                                    <div class="checkbox-item">
+                                        <input type="checkbox" id="osteoporosis" name="conditions" value="osteoporosis">
+                                        <label for="osteoporosis">Osteoporosis</label>
+                                    </div>
+                                    <div class="checkbox-item">
+                                        <input type="checkbox" id="pcos" name="conditions" value="pcos">
+                                        <label for="pcos">PCOS (Polycystic Ovary Syndrome)</label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="btn btn--primary btn--full-width" id="submitBtn">Generate Diet Plan</button>
+                        </form>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Loading State -->
+            <section id="loadingState" class="loading-section hidden">
+                <div class="card">
+                    <div class="card__body">
+                        <div class="loading-content">
+                            <div class="loading-spinner"></div>
+                            <p>Generating your personalized diet plan...</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Results Section -->
+            <section id="resultsSection" class="results-section hidden">
+                <div class="results-header">
+                    <h2>Your Personalized Diet Plan</h2>
+                    <button id="downloadPdf" class="btn btn--secondary">Download PDF Report</button>
+                </div>
+
+                <!-- BMI and Basic Metrics -->
+                <div class="card">
+                    <div class="card__header">
+                        <h3>Health Metrics</h3>
+                    </div>
+                    <div class="card__body">
+                        <div class="metrics-grid">
+                            <div class="metric-item">
+                                <span class="metric-label">BMI</span>
+                                <span id="bmiValue" class="metric-value">--</span>
+                                <span id="bmiStatus" class="status">--</span>
+                            </div>
+                            <div class="metric-item">
+                                <span class="metric-label">Daily Calories</span>
+                                <span id="dailyCalories" class="metric-value">--</span>
+                                <span class="metric-unit">kcal/day</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Macronutrient Breakdown -->
+                <div class="card">
+                    <div class="card__header">
+                        <h3>Macronutrient Distribution</h3>
+                    </div>
+                    <div class="card__body">
+                        <div id="macronutrientBreakdown" class="macro-breakdown">
+                            <div class="macro-item">
+                                <div class="macro-name">Carbohydrates</div>
+                                <div class="macro-percentage">--</div>
+                                <div class="macro-grams">-- g per day</div>
+                            </div>
+                            <div class="macro-item">
+                                <div class="macro-name">Protein</div>
+                                <div class="macro-percentage">--</div>
+                                <div class="macro-grams">-- g per day</div>
+                            </div>
+                            <div class="macro-item">
+                                <div class="macro-name">Fat</div>
+                                <div class="macro-percentage">--</div>
+                                <div class="macro-grams">-- g per day</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dietary Guidelines -->
+                <div class="card">
+                    <div class="card__header">
+                        <h3>Dietary Guidelines</h3>
+                    </div>
+                    <div class="card__body">
+                        <div id="dietaryGuidelines">
+                            <ul class="guidelines-list">
+                                <li>Guidelines will appear here after generation</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Foods to Include -->
+                <div class="card">
+                    <div class="card__header">
+                        <h3>Foods to Include</h3>
+                    </div>
+                    <div class="card__body">
+                        <div id="foodsToInclude">
+                            <ul class="food-list">
+                                <li>Recommended foods will appear here</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Foods to Avoid -->
+                <div class="card">
+                    <div class="card__header">
+                        <h3>Foods to Limit or Avoid</h3>
+                    </div>
+                    <div class="card__body">
+                        <div id="foodsToAvoid">
+                            <div class="foods-to-avoid">
+                                <ul class="food-list">
+                                    <li>Foods to avoid will appear here</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sample Meal Plan -->
+                <div class="card">
+                    <div class="card__header">
+                        <h3>Sample Daily Meal Plan</h3>
+                    </div>
+                    <div class="card__body">
+                        <div id="sampleMealPlan">
+                            <div class="meal-plan">
+                                <div class="meal-item">
+                                    <div class="meal-time">Sample Meals</div>
+                                    <div class="meal-description">Your personalized meal plan will appear here</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <p><strong>Disclaimer:</strong> This tool provides general dietary recommendations. Please consult with a healthcare professional or registered dietitian for personalized medical advice.</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
